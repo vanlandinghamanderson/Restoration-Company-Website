@@ -11,7 +11,7 @@
 <section>
     <div class="container two-col">
         <div class="two-col__main">
-            <h2 class="section-title main-col__title">Send Us A Message</h2>
+            <h2 class="section-title two-col__main-title">Send Us A Message</h2>
             <!-- SCRIPT -->
             <script>window.CONTACT_API_URL = "{% url 'contact_api' %}";</script>
             <form method="POST" action="{% url 'contact' %}" novalidate aria-label="Contact form" id="contact-app">
@@ -25,17 +25,17 @@
                     <div class="form-group">
                         <label for="{{ field.id_for_label }}">
                             {{ field.label }}
-                            {% if field.field.required %}<span class="required" aria-label="required">*</span>{% endif %}
+                            {% if field.field.required %}<span class="form-control__required" aria-label="required">*</span>{% endif %}
                         </label>
                         {{ field }}
                         {% if field.errors %}
-                        <ul class="field-errors" role="alert">
+                        <ul class="form-control__field-errors" role="alert">
                             {% for error in field.errors %}
                             <li>{{ error }}</li>
                             {% endfor %}
                         </ul>
                         {% endif %}
-                        <ul class="field-errors" role="alert" data-field-errors="{{ field.name }}" hidden></ul>
+                        <ul class="form-control__field-errors" role="alert" data-field-errors="{{ field.name }}" hidden></ul>
                     </div>
                     {% endfor %}
                 </div>
@@ -45,8 +45,8 @@
             </form>
         </div>
 
-        <aside class="two-col__sidebar contact-sidebar">
-            <div class="contact-info-card">
+        <aside class="two-col__sidebar">
+            <div class="two-col__sidebar-contact">
                 <h3>Contact Information</h3>
                 <ul>
                     <li>
@@ -76,7 +76,7 @@
                             <strong>Hours of Operation: </strong>
                             {% with hours=site_setting.grouped_hours %}
                                 {% if hours %}
-                                <div class="contact-info-card__hours">
+                                <div class="two-col__sidebar-contact__hours">
                                     {% for hour in hours %}
                                     {% if hour.is_closed %}
                                     <div><span>{{ hour.label }}:</span> Closed</div>
@@ -91,7 +91,7 @@
                     </li>
                 </ul>
             </div>
-            <div class="emergency-call-card">
+            <div class="two-col__sidebar-emergency">
                 <i class="bi bi-cloud-lightning-rain-fill"></i>
                 <h3>Emergency? Call Now.</h3>
                 <p>If you recently had a problem in your home? Don't wait.</p>
