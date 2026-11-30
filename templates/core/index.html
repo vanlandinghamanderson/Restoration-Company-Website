@@ -118,25 +118,41 @@
             <span class="section__header-label">What Did Our Customers Say</span>
             <h2 class="section__header-title">Trusted By Homeowners in North Carolina</h2>
         </div>
-        <div class="review__grid review__grid-full">
+        <div class="review__track">
             {% for review in reviews %}
-            <article class="review-card">
-                <div class="review-card__stars">
-                {% for i in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %} {% endfor %}
-                </div>
-                <blockquote itemprop="review-card__body">{{ review.quote }}</blockquote>
-                <footer>
-                    <strong itemprop="review-card__name">{{ review.name }}</strong>
-                    {% if review.service_area %}
-                    <span class="review-card__service_area">{{ review.service_area }}</span>
-                    {% endif %}
-                    {% if review.service %}
-                    <span class="review-card__service">{{ review.service }}</span>
-                    {% endif %}
-                </footer>
-            </article>
+                {% if forloop.counter0|divisibleby:3 %}<div class="review__track-slide">{% endif %}
+                    <article class="review-card">
+                        <div class="review-card__stars">{% for i in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %} {% endfor %}</div>
+                        <blockquote itemprop="review-card__body">{{ review.quote }}</blockquote>
+                        <footer>
+                            <strong itemprop="review-card__name">{{ review.name }}</strong>
+                            {% if review.service_area %}
+                            <span class="review-card__service_area">{{ review.service_area }}</span>
+                            {% endif %}
+                            {% if review.service %}
+                            <span class="review-card__service">{{ review.service }}</span>
+                            {% endif %}
+                        </footer>
+                    </article>
+                {% if forloop.counter|divisibleby:3 or forloop.last%}</div>{% endif %}
             {% endfor %}
         </div>
+
+        {% if reviews|length > 3 %}
+        <div class="service__control-actions">
+            <button type="button" class="service__carousel-arrow" aria-label="Previous service" data-carousel-prev>
+                <i class="bi bi-arrow-left-circle-fill" aria-hidden="true"></i>
+            </button>
+            <div class="service__carousel-dots" role="tablist" aria-label="Choose a service">
+                {% for service in services %}
+                <button type="button" class="service__carousel-dot{% if forloop.first %} active {% endif %}" aria-label="Show service {{ forloop.counter }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" role="tab"></button>
+                {% endfor %}
+            </div>
+            <button type="button" class="service__carousel-arrow" aria-label="Next service" data-carousel-next>
+                <i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i>
+             </button>
+        </div>
+        {% endif %}
     </div>
 </section>
 {% endif %}

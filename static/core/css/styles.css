@@ -630,8 +630,16 @@ section { padding: 66px 0; }
 
 /* ---------- Review ---------- */
 .review { background: var(--color-surface); }
-.review__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-.review__grid-full { grid-template-columns: repeat(auto-fit, min(300px, 100%)); justify-content: center; }
+.review__track { display: flex; transform: .5 ease;}
+/* One slide = 3 reviews */
+.review__track-slide {
+    flex: 0 0 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 1.5rem;
+    box-sizing: border-box;
+}
 .review-card {
     background-color: white;
     border-radius: var(--radius-lg);
@@ -655,6 +663,7 @@ section { padding: 66px 0; }
 }
 .review-card footer strong { color: var(--color-ink); }
 .review-card footer span { color: var(--color-muted); }
+
 
 /* ---------- Step Process Section ---------- */
 .step-process { background-color: var(--color-surface); }
