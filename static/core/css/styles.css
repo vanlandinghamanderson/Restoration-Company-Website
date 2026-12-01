@@ -22,6 +22,8 @@
     /* Animation feature */
     --transition-slow: 0.5s ease-out;
     --hover-lift: -3px;
+    --transition: 220ms ease;
+
 }
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -550,6 +552,7 @@ section { padding: 66px 0; }
     align-items: center;
     padding: 2rem 1.5rem;
     text-align: center;
+    transition: all var(--transition);
 }
 .service__card-image {
     width: calc(100% + 2rem);

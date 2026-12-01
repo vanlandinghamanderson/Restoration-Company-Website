@@ -1,4 +1,22 @@
 document.addEventListener('DOMContentLoaded', () => {
+    
+    // Animate elements on scroll
+    if ('IntersectionObserver' in window) {
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.service__card, .reasons__list, .review__card, .step-process-grid, .gallery-section__grid, .blog-card').forEach(el => {
+            el.classList.add('fade-in');
+            fadeObserver.observe(el);
+        });
+    }
+    
     navigation();
     heroCarousel();
     mobileServiceCarousel();
