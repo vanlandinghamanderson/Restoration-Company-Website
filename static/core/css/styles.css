@@ -630,41 +630,79 @@ section { padding: 66px 0; }
 
 /* ---------- Review ---------- */
 .review { background: var(--color-surface); }
-.review__track { display: flex; transform: .5 ease;}
-/* One slide = 3 reviews */
-.review__track-slide {
-    flex: 0 0 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    padding: 1.5rem;
-    box-sizing: border-box;
-}
-.review-card {
+.review__carousel { overflow: hidden; }
+.review__carousel-track { display: flex; transition: transform 0.5s ease; gap: .5rem; }
+/* Card: 3 per slide on desktop*/
+.review__card {
+    flex: 0 0 calc((100% - 1rem) / 3); /* This shrinks the card to fit within the track */
     background-color: white;
     border-radius: var(--radius-lg);
-    padding: 1.75rem;
+    padding: 1.15rem;
     text-align: left;
     box-shadow: var(--shadow-sm);
-    width: clamp(280px, 90%, 360px);
+    box-sizing: border-box;
 }
-.review-card__stars { color: #f5a623; font-size: 1rem; }
-.review-card blockquote {
+.review__card-content {
+    height: 100%;
+    box-sizing: border-box;
+}
+.review__card-stars { color: #f5a623; font-size: 1rem; }
+.review__card blockquote {
     color: var(--color-muted);
     font-size: .95rem;
     font-style: italic;
     flex-grow: 1;
 }
-.review-card footer {
+.review__card footer {
     font-size: .88rem;
     display: flex;
     flex-direction: column;
     gap: .125rem;
 }
-.review-card footer strong { color: var(--color-ink); }
-.review-card footer span { color: var(--color-muted); }
+.review__card footer strong { color: var(--color-ink); }
+.review__card footer span { color: var(--color-muted); }
 
+.review__control-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+.review__control-actions[hidden] { display: none; }
+.review__carousel-arrow { border: none; background: none; }
+.review__carousel-arrow i { font-size: 1.15rem; }
 
+/* Container that holds the dots */
+.review__carousel-dots[role="tablist"] {
+    display: flex;
+    gap: .5rem;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    height: auto;
+    background: none;
+}
+/* Individual dot */
+.review__carousel-dots[role="tablist"] > .review__carousel-dots {
+    flex: 0 0 .625rem;
+    width: .625rem;
+    height: .625rem;
+    border: none;
+    border-radius: 9999px;
+}
+
+.review__carousel-dots.active { background: var(--color-primary); transform: translate(1.2px); }
+
+/* ----- Review : Tablet : 2 per slide ----- */
+@media (max-width: 1070px) {
+    .review__card { flex: 0 0 calc((100% - .5rem) / 2); }
+}
+
+/* ----- Review : Mobile : 1 per slide ----- */
+@media (max-width: 640px) {
+    .review__card { flex: 0 0 100%; }
+}
 /* ---------- Step Process Section ---------- */
 .step-process { background-color: var(--color-surface); }
 .step-process-grid {

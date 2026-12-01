@@ -1,12 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
-
-    
     navigation();
     heroCarousel();
     mobileServiceCarousel();
     galleryFilter();
     showGallery();
     initContactForm();
+    initReviewsCarousel();
 });
 
 function navigation() {
@@ -109,9 +108,6 @@ function heroCarousel() {
     // Checks to see if the length is 0, then it retunrs
     if (slides.length === 0) return;
 
-    /**
-     * 
-     */
     const IMAGE_TIME = 6000;
     let current = 0;
     let timer = null;
@@ -472,4 +468,84 @@ function initContactForm() {
             submitButton.disabled = false;
         }
     });
+}
+function initReviewsCarousel() {
+
+    const carousel = document.getElementById('review__carousel');
+    if (!carousel) return;
+
+    // Finds the review section that contains the carousel
+    const section = carousel.closest('.review');
+    if (!section) return;
+
+    const track = carousel.querySelector('.review__carousel-track');
+    const cards = Array.from(track.querySelectorAll('.review__card'));
+    const dotsWrap = section.querySelector('.review__carousel-dots');
+    const controls = section.querySelector('.review__control-actions');
+    const prevButton = section.querySelector('[data-carousel-prev]');
+    const nextButton = section.querySelector('[data-carousel-next]');
+
+    if (!cards.length || !controls ) return;
+
+    const mobile = window.matchMedia('(max-width: 640px)');
+    const tablet = window.matchMedia('(max-width: 1070px)');
+
+    let perPage = 3; // Default for desktop which 3 reviews per page
+    let pages = 1;
+    let index = 0;
+    let timer = null;
+    let dots = [];
+
+    function build() {
+        perPage = mobile.matches ? 1 : tablet.matches ? 2 : 3;
+        pages = Math.ceil(cards.length / perPage);
+        index = Math.min(index, pages - 1);
+
+        // Create dots for each page
+        dotsWrap.innerHTML = '';
+        dots = [];
+        for (let i = 0; i < pages; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'review__carousel-dots';
+            dot.setAttribute('role', 'tab');
+            dot.setAttribute('aria-label', `Show review page ${i + 1}`);
+            dot.addEventListener('click', () => {
+                goTo(i);
+                restart();
+            });
+            dotsWrap.appendChild(dot);
+            dots.push(dot);
+        }
+
+        controls.hidden = pages <= 1;
+        goTo(index);
+        restart();
+    }
+
+    function goTo(i) {
+        index = (i + pages) % pages;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        cards.forEach((card, n) => 
+            card.classList.toggle('active', Math.floor(n / perPage) === index)
+        );
+        dots.forEach((dot, n) => {
+            dot.classList.toggle('active', n === index);
+            dot.setAttribute('aria-selected', n === index ? 'true' : 'false');
+        });
+    }
+
+    function next() { goTo(index + 1); }
+    function prev() { goTo(index - 1); }
+    function restartProcess() {
+        clearInterval(timer);
+        if (pages > 1) timer = setInterval(next, 6000);
+    }
+
+    prevButton && prevButton.addEventListener('click', () => { prev(); restartProcess(); });
+    nextButton && nextButton.addEventListener('click', () => { next(); restartProcess(); });
+
+    mobile.addEventListener('change', build);
+    tablet.addEventListener('change', build);
+
+    build();
 }
