@@ -691,8 +691,12 @@ section { padding: 66px 0; }
     border: none;
     border-radius: 9999px;
 }
-
 .review__carousel-dots.active { background: var(--color-primary); transform: translate(1.2px); }
+.review__grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
 
 /* ----- Review : Tablet : 2 per slide ----- */
 @media (max-width: 1070px) {

@@ -67,25 +67,25 @@
     </div>
 </section>
 {% if reviews %}
-<section class="review">
+<section class="review" id="review">
     <div class="container">
         <div class="section__header">
             <h2 class="section__header-title">What Our Customers Are Saying?</h2>
         </div>
-        <div class="review__grid review__grid-full">
+        <div class="review__grid">
             {% for review in reviews %}
-            <article class="review-card" itemscope itemtype="https://schema.org/Review">
-                <div class="review-card__stars">
+            <article class="review__card" itemscope itemtype="https://schema.org/Review">
+                <div class="review__card-stars">
                     {% for i in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %} {% endfor %}
                 </div>
-                <blockquote itemprop="review-card__body">{{ review.quote }}</blockquote>
+                <blockquote itemprop="review__card-body">{{ review.quote }}</blockquote>
                 <footer>
-                    <strong itemprop="review-card__name">{{ review.name }}</strong>
+                    <strong itemprop="review__card-name">{{ review.name }}</strong>
                     {% if review.service_area %}
-                    <span class="review-card__service_area">{{ review.service_area }}</span>
+                    <span class="review__card-service_area">{{ review.service_area }}</span>
                     {% endif %}
                     {% if review.service %}
-                    <span class="review-card__service">{{ review.service }}</span>
+                    <span class="review__card-service">{{ review.service }}</span>
                     {% endif %}
                 </footer>
             </article>
