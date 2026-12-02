@@ -1,21 +1,21 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // Animate elements on scroll
+    // Animate features on scroll for the homepage, services, and gallery pages. It uses the IntersectionObserver API to detect when elements are in the viewport and adds a class to trigger CSS animations.
     if ('IntersectionObserver' in window) {
-        const fadeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+        const fadeUpObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    fadeObserver.unobserve(entry.target);
+                    entry.target.classList.add('is_visible');
+                    fadeUpObserver.unobserve(entry.target);
                 }
             });
         }, { threshold: 0.1 });
-
-        document.querySelectorAll('.service__card, .reasons__list, .review__card, .step-process-grid, .gallery-section__grid, .blog-card').forEach(el => {
-            el.classList.add('fade-in');
-            fadeObserver.observe(el);
+        document.querySelectorAll('.service__card, .reason__content, .review__card, .step-process__card, .gallery-section__item, .blog-card, .two-col__prose p, .two-main__col p, .two_col--certification-list, .value-item, .team-card, .form-group').forEach((el) => {
+            el.classList.add('fade-up');
+            fadeUpObserver.observe(el);
         });
     }
+
     
     navigation();
     heroCarousel();
