@@ -8,7 +8,7 @@ googlemaps==4.10.0
 idna==3.20
 Markdown==3.10.3
 pilkit==3.0
-pillow==12.3.0
+pillow==13.0.0
 psycopg2-binary==2.9.12
 python-dotenv==1.2.2
 requests==2.34.2

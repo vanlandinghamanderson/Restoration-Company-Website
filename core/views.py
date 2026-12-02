@@ -153,4 +153,3 @@ def blog_detail(request, slug):
         'page_title': post.title,
         'breadcrumbs': [('Home', '/'), ('Blogs', '/blogs/'), (post.title, None)],
     })
-
