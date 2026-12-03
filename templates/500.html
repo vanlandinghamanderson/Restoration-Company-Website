@@ -1,12 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Internal Server Error</title>
-</head>
-<body>
-    <h1>500</h1>
-    <p>Internal Server Error</p>
-</body>
-</html>
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<section class="page-hero">
+    <div class="container page-hero_inner">
+        <h1>500</h1>
+        <p>Internal Server Error</p>
+    </div>
+</section>
+<section>
+    <div class="container error__inner">
+        <p>Sorry, something went wrong on our end. Please try again later.</p>
+        <div class="error__control-actions">
+            <a href="/" class="btn btn-primary">Go Home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

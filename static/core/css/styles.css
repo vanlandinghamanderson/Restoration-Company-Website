@@ -1307,6 +1307,17 @@ section { padding: 66px 0; }
     transform: translateY(0);
 }
 
+/* ---------- Error Pages ---------- */
+.error__inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+}
+.error__control-actions { display: flex; justify-content: center; }
+
 /* ---------- ANIMATION ---------- */
 @keyframes fadeInUp {
     from {

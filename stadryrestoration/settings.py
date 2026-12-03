@@ -37,7 +37,7 @@ def env_required(name):
 
 
 # --- Settings read from the enviroment helpers ---
-DEBUG = env_bool('DEBUG')
+DEBUG = env_bool("DEBUG")
 SECRET_KEY = env_required("SECRET_KEY")
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS")
 
