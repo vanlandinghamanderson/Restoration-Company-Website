@@ -16,7 +16,7 @@ class CustomerForm(ModelForm):
             'full_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Please Enter Your Name...'}),
             'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'Please Enter Your Email...'}),
             'phone_number': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Please Enter Your Phone Number... (e.g. (555) 555-5555)'}),
-            'requested_service': forms.Select(attrs={'class': 'form-control', 'placeholder': 'Please Choose a Service...'}),
+            'requested_service': forms.Select(attrs={'class': 'form-control', 'placeholder': 'Choose a Service...'}),
             'message': forms.Textarea(attrs={
                 'class': 'form-control', 
                 'placeholder': 'Please describe your situation...', 
