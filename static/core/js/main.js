@@ -45,7 +45,7 @@ function navigation() {
     function closeDropdowns() {
         serviceDropdowns.forEach(function (dropdown) {
             dropdown.classList.remove('open');
-            dropdown.querySelector('.nav-link').setAttribute('aria-expanded', 'false');
+            dropdown.querySelector('.header__nav-link').setAttribute('aria-expanded', 'false');
         });
     }
 
@@ -328,7 +328,7 @@ function showGallery() {
         button.setAttribute('aria-expanded', allShown);
 
         // Hide the button if everything fits in the first row
-        button.style.display = (item.length <= step) ? 'none' : '';
+        button.style.display = (items.length <= step) ? 'none' : '';
     }
 
     button.addEventListener('click', () => {
@@ -529,7 +529,7 @@ function initReviewsCarousel() {
             dot.setAttribute('aria-label', `Show review page ${i + 1}`);
             dot.addEventListener('click', () => {
                 goTo(i);
-                restart();
+                restartProcess();
             });
             dotsWrap.appendChild(dot);
             dots.push(dot);
@@ -537,7 +537,7 @@ function initReviewsCarousel() {
 
         controls.hidden = pages <= 1;
         goTo(index);
-        restart();
+        restartProcess();
     }
 
     function goTo(i) {

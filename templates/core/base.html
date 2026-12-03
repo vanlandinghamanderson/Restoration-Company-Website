@@ -30,12 +30,24 @@
                 <a class="header__nav-link" href="{% url 'about' %}">About</a>
                 <a class="header__nav-link" href="{% url 'contact' %}">Contact</a>
                 <div class="header__social-nav">
+                    {% if site_setting.phone_number %}
                     <a class="header__social-link" href=" tel:{{ site_setting.phone_number }}"><i class="bi bi-telephone"></i></a>
+                    {% endif %}
+                    {% if site_setting.email %}
                     <a class="header__social-link" href=" mailto:{{ site_setting.email }}"><i class="bi bi-envelope"></i></a>
+                    {% endif %}
+                    {% if site_setting.instagram_url %}
                     <a class="header__social-link" href="{{ site_setting.instagram_url }}"><i class="bi bi-instagram"></i></a>
+                    {% endif %}
+                    {% if site_setting.facebook_url %}
                     <a class="header__social-link" href="{{ site_setting.facebook_url }}"><i class="bi bi-facebook"></i></a>
+                    {% endif %}
+                    {% if site_setting.twitter_url %}
                     <a class="header__social-link" href="{{ site_setting.twitter_url }}"><i class="bi bi-twitter-x"></i></a>
+                    {% endif %}
+                    {% if site_setting.linkedin_url %}
                     <a class="header__social-link" href="{{ site_setting.linkedin_url }}"><i class="bi bi-linkedin"></i></a>
+                    {% endif %}
                 </div>
             </nav>
             <button class="header__nav-toggle" id="navToggle" type="button" 
@@ -51,7 +63,7 @@
     {% if breadcrumbs %}
     <nav class="site-breadcrumb" aria-label="Breadcrumb">
         <div class="container">
-            <ol class="site-breadcrumb__inner" itemscope itemtype="ttps://schema.org/BreadcrumbList">
+            <ol class="site-breadcrumb__inner" itemscope itemtype="https://schema.org/BreadcrumbList" referrerpolicy="strict-origin-when-cross-origin">
                 {% for label, url in breadcrumbs %}
                 <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
                     {% if url %}
@@ -81,7 +93,7 @@
                 <p>Restoration services serving Wilson and surrounding areas throughout eastern NC since 2009. Water damage, mold, and fire restoration.</p>
                 <div class="site-footer__brand-map">
                     {% if site_setting.address %}
-                        {% with full_address=site_setting.adress|add:", "|add:site_setting.city|add:", "|add:site_setting.state|add:" "|add:site_setting.zip_code %}
+                        {% with full_address=site_setting.address|add:", "|add:site_setting.city|add:", "|add:site_setting.state|add:" "|add:site_setting.zip_code %}
                             {% if google_maps_api_key %}
                             <iframe
                                 class="site-footer__map" 
@@ -89,7 +101,7 @@
                                 allowfullscreen
                                 referrerpolicy="trict-origin-when-cross-origin"
                                 title="Map shown in StaDry location"
-                                src="https://www.google.com/maps/embed/v1/place?key={{ google_maps_api_key }}&q={{ site_setting.address|urlencode }}">
+                                src="https://www.google.com/maps/embed/v1/place?key={{ google_maps_api_key }}&q={{ full_address|urlencode }}">
                             </iframe>
                             {% endif %}
                             <a class="site-footer__map-directions"
@@ -104,13 +116,11 @@
             </div>
             <div class="site-footer__link site-footer__services">
                 <h3>Services</h3>
-                {% for service in services %}
                 <ul>
+                    {% for service in services %}
                     <li><a href="{{ service.get_absolute_url }}">{{ service.name }}</a></li>
-                {% empty %}
-                    <p class="empty-state">No Services Available...</p>
+                    {% endfor %}
                 </ul>
-                {% endfor %}
             </div>
             <div class="site-footer__link site-footer__nav">
                 <h3>Company</h3>
