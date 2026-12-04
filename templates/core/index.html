@@ -22,8 +22,12 @@
     </div>
 
     <div class="hero__content">
-        <h1>Professional Restoration You Can <span class="hero__content-highlight">Trust</span></h1>
-        <p>Keeping Wilson & Surrounding Areas Dry Since 2009.</p>
+        <h1>Restorating Homes, Businesses & Peace of Mind in <span class="hero__content-highlight">Eastern NC</span></h1>
+        <p>
+        {% for service in services %}
+            {{ service.name|title}} {% if not forloop.last %} | {% endif %}
+        {% endfor %}
+        </p>
         <div class="hero__content-buttons">
             <a href="{% url 'contact' %}" class="btn btn--primary btn--lg">Get a Free Quote</a>
             <a href="tel:{{ restoration_site_setting.phone_number }}" class="btn btn--secondary btn--lg">

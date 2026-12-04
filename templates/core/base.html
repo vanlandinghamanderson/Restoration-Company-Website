@@ -14,7 +14,13 @@
 <body>
     <header class="header">
         <div class="container header__inner">
-            <a href="/" class="header__logo">{{ site_setting.company_name}}</a>
+            <a href="{% url 'index' %}" class="header__logo">
+                {% if site_setting.logo %}
+                    <img src="{{ site_setting.logo.url }}" alt="{{ site_setting.company_name }} logo" class="header__logo-img">
+                {% else %}
+                    <span class="header__logo-text">{{ site_setting.company_name }}</span>
+                {% endif %}
+            </a>
             <nav class="header__main-nav" id="mainNav" aria-label="Main">
                 <div class="header__dropdown">
                     <a class="header__nav-link" href="{% url 'service_list' %}">Services</a>

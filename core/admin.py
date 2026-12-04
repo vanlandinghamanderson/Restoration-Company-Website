@@ -19,7 +19,7 @@ class BusinessHoursInline(admin.TabularInline):
 # Site Setting Admin
 @admin.register(SiteSetting)
 class SiteSettingAdmin(admin.ModelAdmin):
-    fields = ['company_name', 'email', 'phone_number', 'address', 'city', 'state', 'zip_code', 'instagram_url', 'facebook_url', 'twitter_url', 'linkedin_url']
+    fields = ['company_name', 'logo', 'email', 'phone_number', 'address', 'city', 'state', 'zip_code', 'instagram_url', 'facebook_url', 'twitter_url', 'linkedin_url', 'roofing_website_url']
     list_display = ('company_name', 'email', 'phone_number', 'city', 'state')
     inlines = [BusinessHoursInline]
 

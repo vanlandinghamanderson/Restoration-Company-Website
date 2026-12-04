@@ -27,6 +27,7 @@ class CarouselBackground(models.Model):
 # Site Setting for the Company
 class SiteSetting(models.Model):
     company_name = models.CharField(max_length=200)
+    logo = models.ImageField(upload_to='site_setting/logo/', blank=True, null=True)
     email = models.EmailField()
     phone_number = models.CharField(max_length=20)
     address = models.CharField(max_length=255)
@@ -37,6 +38,7 @@ class SiteSetting(models.Model):
     facebook_url = models.URLField(blank=True, null=True)
     twitter_url = models.URLField(blank=True, null=True)
     linkedin_url = models.URLField(blank=True, null=True)
+    roofing_website_url = models.URLField(blank=True, null=True)
 
     class Meta:
         verbose_name = 'Site Setting'
