@@ -12,16 +12,18 @@
     <div class="container two-col">
         <div class="two-main__col">
             <h2 style="margin-top: 0;">Our Story</h2>
-            <p>At {{ site_setting.company_name }}, we're a trusted restoration contractor serving Wilson, Raleigh, Durham, Greenville, and other surrounding areas with integrity, professionalism, and quality craftmanship.</p>
+            <p>At {{ site_setting.company_name }}, we're also trusted restoration contractor serving Wilson, Raleigh, Durham, Greenville, and other surrounding areas with integrity, professionalism, and quality craftmanship.</p>
             <p>We specialize in water damage, fire damage, mold remediation restoration, and we also offer home remodeling. Our team is committed to building lasting relationships with local clients by delivering honest assessments, quality workmanship, and personalized service on every project. Contact us today to get started.</p>
-            <p>Need your roofing, siding, or painting done? Visit our roofing website & our siding and painting website.</p>
+            <p>Need your roofing, siding, or painting done? Visit our {% if site_setting.roofing_website_url %}<a class="two-main__col-roofing" href="{{ site_setting.roofing_website_url }}">roofing website</a>{% endif %} & our siding and painting website.</p>
             
             <h2>Our Certifications</h2>
             <ul class="two_col--certification-list" aria-label="Certifications and memberships">
-                {% for certification in certifications %}
-                <li><i class="bi bi-award-fill" aria-hidden="true"></i>{{ certification.title }}</li>
-                {% empty %}
-                <p class="empty-state">No rewards are listed right now.</p>
+                <div class="certification-list__item">
+                    {% for certification in certifications %}
+                    <li><i class="bi bi-award-fill" aria-hidden="true"></i>{{ certification.title }}</li>
+                    {% empty %}
+                    <p class="empty-state">No rewards are listed right now.</p>
+                </div>
                 {% endfor %}
             </ul>
 
