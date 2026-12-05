@@ -14,9 +14,9 @@ This powerful full-stack restoration web application is called "StaDry Restorati
 
 **Technology Stacks:**
 - **Backend:** - Python (Django)
-- **Frontend:** - HTML, CSS, JavaScript
+- **Frontend:** - HTML5, CSS3, JavaScript
 - **Database:** - PostgreSQL
-- **Containerization:** - Docker
+- **Containerization:** - Docker (coming soon)
 - **Deployment:** - AWS (coming soon)
 - **Version Control:** - Git, GitHub
 
