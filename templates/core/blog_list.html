@@ -29,9 +29,9 @@
                     {% if post.related_service %}
                     <span class="blog-card__tag">{{ post.related_service.name }}</span>
                     {% endif %}
-                    <h2 itemprop="blog-card__headline">
+                    <h3 itemprop="blog-card__headline">
                         <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
-                    </h2>
+                    </h3>
                     <p item="blog-card__desc">{{ post.excerpt }}</p>
                     <footer class="blog-card__meta">
                         <span itemprop="author">{{ post.author }}</span>

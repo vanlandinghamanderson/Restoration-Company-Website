@@ -23,11 +23,11 @@
 
     <div class="hero__content">
         <h1>Restorating Homes, Businesses & Peace of Mind in <span class="hero__content-highlight">Eastern NC</span></h1>
-        <p>
+        <h3>
         {% for service in services %}
             {{ service.name|title}} {% if not forloop.last %} | {% endif %}
         {% endfor %}
-        </p>
+        </h3>
         <div class="hero__content-buttons">
             <a href="{% url 'contact' %}" class="btn btn--primary btn--lg">Get a Free Quote</a>
             <a href="tel:{{ restoration_site_setting.phone_number }}" class="btn btn--secondary btn--lg">
@@ -212,7 +212,7 @@
         </div>
         
         <div class="gallery-section__grid">
-            {% for project in projects|slice:":3" %}
+            {% for project in projects %}
             <div class="gallery-section__item" arial-label="{{ project.title }}">
                 {% if project.image %}
                 <img src="{{ project.image.url }}" alt="{{ project.alt_txt }}" loading="lazy" height="400" width="300">

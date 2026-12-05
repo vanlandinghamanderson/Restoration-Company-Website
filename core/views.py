@@ -14,7 +14,7 @@ def index(request):
     carousel_background = CarouselBackground.objects.exclude(Q(image='') & Q(video=''))
     reviews = Review.objects.filter(is_active=True)
     certifications = Certification.objects.filter(is_active=True)
-    projects = Project.objects.filter(is_published=True)[:3] #Slices 3
+    projects = Project.objects.filter(is_published=True)
     posts = Post.objects.filter(is_published=True)[:3] #Slices 3
     return render(request, 'core/index.html', {
         'carousel_background': carousel_background,
