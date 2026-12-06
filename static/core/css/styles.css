@@ -151,7 +151,7 @@ img {
 
 /* ---------- Section ---------- */
 section { padding-top: 5rem; padding-bottom: 5rem; }
-
+.section { padding-top: 1rem; padding-bottom: 3rem }
 /* ---------- Header ---------- */
 .header {
     position: sticky;
@@ -1197,7 +1197,7 @@ section { padding-top: 5rem; padding-bottom: 5rem; }
 }
 .certification-list__item li { display: flex; align-items: center; gap: .625rem; }
 .certification-list__item li i { color: var(--color-accent); }
-.two-col__value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
 .value-item {
     background-color: var(--color-surface);
     padding: 1.5rem;
@@ -1208,20 +1208,22 @@ section { padding-top: 5rem; padding-bottom: 5rem; }
     flex-direction: column;
     align-items: center;
 }
+.value-item > * {
+    width: 100%;
+}
 .value-item i { font-size: 1.75rem; color: var(--color-primary); }
-.value-item p { text-align: center; font-size: .92rem; color: var(--color-muted); }
-.two-col__team-grid {
+.value-item p { text-align: left; font-size: .92rem; color: var(--color-muted); }
+.team-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1rem;
 }
 .team-card {
     background-color: var(--color-surface);
-    padding: 24px 16px;
+    padding: 1.5rem;
     text-align: center;
     border-radius: var(--radius-md);
     border: 1px solid var(--color-line);
-    max-width: 280px;          /* optional: stops it getting too wide */
     margin: 0 auto;  
     height: 100%;
     width: 100%;
@@ -1247,9 +1249,9 @@ section { padding-top: 5rem; padding-bottom: 5rem; }
     .two-col__team-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
-    .two-col__value-grid { grid-template-columns: 1fr; }
-    .two-col__value-item { align-items: flex-start; } 
-    .two-col__value-item p { text-align: left; } 
+    .value-grid { grid-template-columns: 1fr; }
+    .value-item { align-items: flex-start; } 
+    .value-item p { text-align: left; } 
 }
 
 /* ---------- Filter Bar: Gallery and Blog Posts ---------- */

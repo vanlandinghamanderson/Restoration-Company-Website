@@ -27,47 +27,13 @@
                 {% endfor %}
             </ul>
 
-            <h2>Our Values</h2>
-            <div class="two-col__value-grid">
-                <div class="value-item">
-                    <i class="bi bi-people-fill"></i>
-                    <h3>Our Misson:</h3>
-                    <p>Since 2009, we have been the premeir roofing contractor trusted to do what's right in roofing
-                        and restoration. We simply focus on offering the best roofing and home improvement services at
-                        StaDry Roofing & Restoration focuses on restoration in Eastern North Carolina. Helping people,
-                        building personal relaitonships iwth our clients, and enchancing the areas we serve are all
-                        important to us. Since our company begin, we have been inspired by these guiding principles.
-                    </p>
-                </div>
-                <div class="value-item">
-                    <i class="bi bi-briefcase-fill"></i>
-                    <h3>Professionalism</h3>
-                    <p>We hire only the best professionals: courteous, skilled, and punctual. We keep you updated from estimated clean-up.</p>
-                </div>
-                <div class="value-item">
-                    <i class="bi bi-patch-check-fill"></i>
-                    <h3>Integrity</h3>
-                    <p>Integrity guides everything we do. Keep our word, we listen, and we stand behind our work.</p>
-                </div>
-                <div class="value-item">
-                    <i class="bi bi-shield-fill-check"></i>
-                    <h3>Honesty</h3>
-                    <p>We're honest with you, always. You'll get straight answers, no uneccessary work, and no inflated quotes.</p>
-                </div>
-            </div>
-
-            <h2 style="text-align: center;">Meet Our Team</h2>
-            <div class="two-col__team-grid">
-                {% for team in teams %}
-                <div class="team-card">
-                    <img src="{{ team.image.url }}" class="team-card__pic">
-                    <h3>{{ team.team_member }}</h3>
-                    <span>{{ team.occupation }}</span>
-                </div>
-                {% empty %}
-                <p class="empty-state">No team member is available at the moment.</p>
-                {% endfor %}
-            </div>
+            <h2>Our Mission</h2>
+            <p>Since 2009, we have been the premeir roofing contractor trusted to do what's right in roofing
+                and restoration. We simply focus on offering the best roofing and home improvement services at
+                StaDry Roofing & Restoration focuses on restoration in Eastern North Carolina. Helping people,
+                building personal relaitonships with our clients, and enchancing the areas we serve are all
+                important to us. Since our company begin, we have been inspired by the three guiding principles.
+            </p>
         </div>
         <aside class="two-col__sidebar">
             <div class="sidebar-cta">
@@ -76,6 +42,71 @@
                 <a href="{% url 'contact' %}" class="btn btn--primary btn--block">Get A Free Quote</a>
             </div>
         </aside>
+    </div>
+</section>
+<!-- Our Values -->
+<section class="section">
+    <div class="container">
+        <div class="section__header">
+            <h2 class="section__header-title">Our Values</h2>
+        </div>
+        <div class="value-grid">
+            <div class="value-item">
+                <div class="value-item__content">
+                    <i class="bi bi-briefcase-fill"></i>
+                    <h3>Professionalism</h3>
+                    <p>Our restoration crews are courteous, competent, and on time, and
+                        we know how stressful property damage can be. Because every team
+                        member represents the entire business, we only hire the best
+                        restoration professionals. Additionally, we keep in constant contact
+                        with you from your initial inspection until your home is fully restored
+                        and the cleanup is complete.
+                    </p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-item__content">
+                    <i class="bi bi-patch-check-fill"></i>
+                    <h3>Integrity</h3>
+                    <p>Simply put, we believe integrity is essential in business and in
+                        life. Our restoration team works to earn your trust through open,
+                        two-way communication, by following through on our commitments, and by
+                        standing behind every service and promise we make, especially when you're
+                        counting on ous after unexpected damage.
+                    </p>
+                </div>
+            </div>
+            <div class="value-item">
+                <div class="value-item__content">
+                    <i class="bi bi-shield-fill-check"></i>
+                    <h3>Honesty</h3>
+                    <p>Honesty is the cornerstone of any successful long-term business relationship, so
+                        we practice it in everything we do. We will always be truthful in every
+                        interaction and every conversation. We will never recommend repairs you
+                        don't need or inflate the cost of your restoration, whether you're paying out of                            pocket or working through insurance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Team Section -->
+<section class="section">
+    <div class="container">
+        <div class="section__header">
+            <h2 class="section__header-title">Meet Our Team</h2>
+        </div>
+        <div class="team-grid">
+            {% for team in teams %}
+            <div class="team-card">
+                <img src="{{ team.image.url }}" class="team-card__pic">
+                <h3>{{ team.team_member }}</h3>
+                <span>{{ team.occupation }}</span>
+            </div>
+            {% empty %}
+            <p class="empty-state">No team member is available at the moment.</p>
+            {% endfor %}
+        </div>
     </div>
 </section>
 {% if reviews %}
