@@ -643,7 +643,7 @@ section { padding-top: 5rem; padding-bottom: 5rem; }
 
 /* ---------- Review ---------- */
 .review { background: var(--color-surface); }
-.review__carousel { overflow: hidden; }
+.review__carousel { overflow: hidden; padding: 0 2rem;}
 .review__carousel-track { display: flex; transition: transform 0.5s ease; gap: .5rem; }
 /* Card: 3 per slide on desktop*/
 .review__card {
@@ -780,8 +780,30 @@ section { padding-top: 5rem; padding-bottom: 5rem; }
     gap: 1rem;
     justify-content: center;
 }
+.gallery-section .gallery-section__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1024px) {
+    .gallery-section .gallery-section__grid { 
+        grid-template-columns: repeat(2, minmax(0, 1fr)); 
+    }
+    /* Hides the 3rd photo in the grid */
+    .gallery-section .gallery-section__item:nth-child(n+3) {
+        display: none;
+    }
+}
+@media (max-width: 640px) {
+    .gallery-section .gallery-section__grid { 
+        grid-template-columns: 1fr;
+        padding: 0 3rem;
+    }
+    /* Hides the last 2 photos in the grid as well */
+    .gallery-section .gallery-section__item:nth-child(n+2) {
+        display: none;
+    }
+}
+.gallery-section__grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.gallery-section__grid-lg { gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 .gallery-section__item {
-    margin: 0;
+    position: relative;
     border-radius: var(--radius-md);
     overflow: hidden;
     background: var(--color-surface);
@@ -1214,45 +1236,59 @@ section { padding-top: 5rem; padding-bottom: 5rem; }
 .value-item i { font-size: 1.75rem; color: var(--color-primary); }
 .value-item p { text-align: left; font-size: .92rem; color: var(--color-muted); }
 .team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1rem;
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 1rem;
+   width: 100%;
+   max-width: 948px;
+   margin: 0 auto;
+   /*padding: 0 1rem;*/
+   box-sizing: border-box;
 }
 .team-card {
-    background-color: var(--color-surface);
-    padding: 1.5rem;
-    text-align: center;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-line);
-    margin: 0 auto;  
+   flex: 0 0 calc((100% - 3rem) / 3); /* 3 per row (2 gaps = 3 rem) */
+   min-width: 0;
+   background: var(--color-surface);
+   border: 1px solid var(--color-line);
+   border-radius: var(--radius-md);
+   box-sizing: border-box;
+   overflow: hidden;
+}
+.team-card__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    background: var(--color-surface);
     height: 100%;
-    width: 100%;
+    padding: 1.5rem;
 }
 .team-card__pic {
-    width: 150px;
-    height: 150px;
+    width: 10rem;
+    height: 10rem;
     border-radius: 50%;
+    border: 2px solid var(--color-line);
     object-fit: cover;
     object-position: center; 
-    margin: auto;
+    align-items: center;
 }
-.team-card h3 { margin-top: 1rem; }
-.team-card span {
+.team-card__content h2 { 
+    margin-left: 2rem; 
+    margin-right: 2rem;
+    display: flex; 
+    font-size: 1.3rem; 
+    text-align: center;
+}
+.team-card__content span {
     text-transform: uppercase;
     color: var(--color-accent);
-    margin-top: 4px;
     font-weight: 700;
     font-size: 0.8rem;
-    margin-bottom: 1rem;
+    margin-top: auto;
+    text-align: center;
 }
-@media (max-width: 745px) {
-    .two-col__team-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 640px) {
-    .value-grid { grid-template-columns: 1fr; }
-    .value-item { align-items: flex-start; } 
-    .value-item p { text-align: left; } 
-}
+@media (max-width: 1024px) { .team-card { flex-basis: calc((100% - 1.5rem) / 2); /* 2 per row */} }
 
 /* ---------- Filter Bar: Gallery and Blog Posts ---------- */
 .filter-bar {
@@ -1321,7 +1357,6 @@ section { padding-top: 5rem; padding-bottom: 5rem; }
     opacity: 1;
     transform: translateY(0);
 }
-
 /* ---------- Error Pages ---------- */
 .error__inner {
     display: flex;

@@ -99,9 +99,11 @@
         <div class="team-grid">
             {% for team in teams %}
             <div class="team-card">
-                <img src="{{ team.image.url }}" class="team-card__pic">
-                <h3>{{ team.team_member }}</h3>
-                <span>{{ team.occupation }}</span>
+                <div class="team-card__content">
+                    <img src="{{ team.image.url }}" class="team-card__pic">
+                    <h2>{{ team.team_member }}</h2>
+                    <span>{{ team.occupation }}</span>
+                </div>
             </div>
             {% empty %}
             <p class="empty-state">No team member is available at the moment.</p>
