@@ -27,8 +27,8 @@
             {% if projects %}
             <div class="two-main__projects">
                 <h2>Our Projects</h2>
-                <div class="gallery-section__grid gallery-section__grid-sm">
-                    {% for project in projects %}
+                <div class="gallery-section__grid">
+                    {% for project in projects|slice:":3" %}
                     <div class="gallery-section__item">
                         {% if project.image %}
                         <img src="{{ project.image.url }}" alt="{{ project.alt_txt }}" loading="lazy" width="300" height="220">
