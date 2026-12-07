@@ -302,14 +302,13 @@ function galleryFilter() {
 }
 
 function showGallery() {
-    var STEP = 3;
     const gallery = document.getElementById('gallery-container');
     const items = gallery ? gallery.querySelectorAll('.js-gallery-item') : [];
     const button = document.getElementById('view-more-btn');
-    if (!button || items.length <= STEP) return;
+    if (!gallery || !button) return;
 
-    const narrow = window.matchMedia('(max-width: 1070px)');
-    const small = window.matchMedia('(max-width: 720px)');
+    const narrow = window.matchMedia('(max-width: 1024px)');
+    const small = window.matchMedia('(max-width: 640px)');
     const getStep = () => {
         if (small.matches) return 1;
         if (narrow.matches) return 2;
