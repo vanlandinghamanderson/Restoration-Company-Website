@@ -41,10 +41,10 @@
                 <a class="header__nav-link" href="{% url 'contact' %}">Contact</a>
                 <div class="header__social-nav">
                     {% if site_setting.phone_number %}
-                    <a class="header__social-link" href=" tel:{{ site_setting.phone_number }}"><i class="bi bi-telephone"></i></a>
+                    <a class="header__social-link" href=" tel:{{ site_setting.phone_number }}"><i class="bi bi-telephone-fill"></i></a>
                     {% endif %}
                     {% if site_setting.email %}
-                    <a class="header__social-link" href=" mailto:{{ site_setting.email }}"><i class="bi bi-envelope"></i></a>
+                    <a class="header__social-link" href=" mailto:{{ site_setting.email }}"><i class="bi bi-envelope-fill"></i></a>
                     {% endif %}
                     {% if site_setting.instagram_url %}
                     <a class="header__social-link" href="{{ site_setting.instagram_url }}"><i class="bi bi-instagram"></i></a>
