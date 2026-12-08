@@ -39,6 +39,9 @@ class SiteSetting(models.Model):
     twitter_url = models.URLField(blank=True, null=True)
     linkedin_url = models.URLField(blank=True, null=True)
     roofing_website_url = models.URLField(blank=True, null=True)
+    google_url = models.URLField(blank=True)
+    meta_title = models.CharField(max_length=160, blank=True)
+    meta_description = models.CharField(max_length=230, blank=True)
 
     class Meta:
         verbose_name = 'Site Setting'
@@ -119,6 +122,8 @@ class Service(models.Model):
     is_active = models.BooleanField(default=True)
     description = models.TextField()
     icon = models.CharField(max_length=100, default='wrench', help_text='Bootstrap icon')
+    meta_title = models.CharField(max_length=160, blank=True)
+    meta_description = models.CharField(max_length=320, blank=True)
 
     # A smaller, faster-loading version of `image` used on the service cards.
     # - Not stored in the database, so no migration is needed.
@@ -142,6 +147,12 @@ class Service(models.Model):
     def get_absolute_url(self):
         return reverse('service_detail', kwargs={'slug': self.slug})
 
+    def get_meta_title(self):
+        return self.meta_title or f'{self.name}'
+
+    def get_meta_description(self):
+        return self.meta_description or f'{self.description}'
+    
 # Certification model for this company earned
 class Certification(models.Model):
     image = models.ImageField(upload_to='certifications/')
@@ -235,6 +246,8 @@ class Post(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     related_service = models.ForeignKey(Service, on_delete=models.SET_NULL, null=True, blank=True)
+    meta_title = models.CharField(max_length=160, blank=True)
+    meta_description = models.CharField(max_length=320, blank=True)
 
     class Meta:
         ordering = ['-published_at', '-created_at']
@@ -250,6 +263,13 @@ class Post(models.Model):
 
     def get_absolute_url(self):
         return reverse('blog_detail', kwargs={'slug': self.slug})
+
+    def get_meta_title(self):
+        return self.meta_title or f'{self.title}'
+
+    def get_meta_description(self):
+        return self.meta_description or f'{self.excerpt}'
+    
 
 # Customer Table for customers who write a message on the contact page
 class Customer(models.Model):

@@ -19,9 +19,14 @@ class BusinessHoursInline(admin.TabularInline):
 # Site Setting Admin
 @admin.register(SiteSetting)
 class SiteSettingAdmin(admin.ModelAdmin):
-    fields = ['company_name', 'logo', 'email', 'phone_number', 'address', 'city', 'state', 'zip_code', 'instagram_url', 'facebook_url', 'twitter_url', 'linkedin_url', 'roofing_website_url']
-    list_display = ('company_name', 'email', 'phone_number', 'city', 'state')
+    fieldsets = (
+        ('Company Information', {'fields': ['company_name', 'email', 'phone_number', 'address', 'city', 'state', 'zip_code']}),
+        ('Social Media Information', {'fields': ['instagram_url', 'facebook_url', 'twitter_url', 'linkedin_url', 'google_url']}),
+        ('Other Websiters', {'fields': ('roofing_website_url',)}),
+        ('SEO', {'fields': ['meta_title', 'meta_description']}),
+    )
     inlines = [BusinessHoursInline]
+
 
     def has_add_permission(self, request):
         # Allow adding only if there are no existing SiteSetting instances
@@ -33,6 +38,10 @@ class SiteSettingAdmin(admin.ModelAdmin):
 class ServiceAdmin(admin.ModelAdmin):
     list_display = ['name', 'order']
     prepopulated_fields = {'slug': ('name',)}
+    fieldsets = (
+        ('Content', {'fields': ['name', 'slug', 'short_description', 'description', 'image', 'order', 'is_active']}),
+        ('SEO', {'fields': ['meta_title', 'meta_description',]}),
+    )
 
 # Certification Admin
 @admin.register(Certification)
@@ -70,6 +79,11 @@ class PostAdmin(admin.ModelAdmin):
     list_display = ['title', 'author', 'is_published', 'published_at']
     list_filter = ['is_published', 'related_service']
     prepopulated_fields = {'slug':('title',)}
+    fieldsets = (
+        ('Content', {'fields': ['title', 'slug', 'excerpt', 'content', 'author', 'related_service']}),
+        ('Publishing', {'fields': ['is_published', 'published_at']}),
+        ('SEO', {'fields': ['meta_title', 'meta_description']}),
+    )
 
 # Customers Admin
 @admin.register(Customer)

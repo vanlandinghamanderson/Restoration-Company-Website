@@ -9,7 +9,7 @@
             {% if post.related_service %}
             <a href="{{ post.related_service.get_absolute_url }}" class="page-hero__tag">{{post.related_service.name }}</a>
             {% endif %}
-            <h1 itemprop="blog-title__headline">{{ post.title }}</h1>
+            <h1 itemprop="headline">{{ post.title }}</h1>
             <p class="page-hero__article-meta">
                 <span itemprop="blog_author">{{ post.author }}</span>
                 {% if post.published_at %}

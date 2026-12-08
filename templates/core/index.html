@@ -244,7 +244,7 @@
                     {% if post.related_service %}
                     <span class="blog-card__tag">{{ post.related_service }}</span>
                     {% endif %}
-                    <h3 itemprop="blog-card__headline">
+                    <h3 itemprop="headline">
                         <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
                     </h3>
                     <p item="blog-card__desc">{{ post.excerpt }}</p>

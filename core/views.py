@@ -21,7 +21,9 @@ def index(request):
         'reviews': reviews,
         'certifications': certifications,
         'projects': projects,
-        'posts': posts, 
+        'posts': posts,
+        'page_title': 'Trusted Restoration Contractor in Eastern, North Carolina', 
+        'meta_description': 'StaDry delivers expert water, fire, and mold remediation restoration services in Eastern NC. Free estimates.',
     })
 
 # Gallery Page
@@ -38,6 +40,7 @@ def gallery(request):
         'services': services,
         'active_service':active_service,
         'breadcrumbs': [('Home', '/'), ('Gallery', None)],
+        'page_title': 'Our Project Gallery',
     })
 
 # About Us Page
@@ -50,6 +53,7 @@ def about(request):
         'teams': teams,
         'reviews': reviews,
         'breadcrumbs': [('Home', '/'), ('About', None)],
+        'page_title': 'Meet Our Team',
     })
                   
 
@@ -81,6 +85,7 @@ def contact(request):
     return render(request, 'core/contact.html', {
         'form': form,
         'breadcrumbs': [('Home', '/'), ('Contact', None)],
+        'page_title': 'Contact Us Today',
     })
 
 # Contact API
@@ -100,7 +105,8 @@ def service_list(request):
     services = Service.objects.filter(is_active=True)
     return render(request, 'core/service_list.html', {
         'services': services,
-        'breadcrumbs': [('Home', '/'), ('Services', None)]
+        'breadcrumbs': [('Home', '/'), ('Services', None)],
+        'page_title': 'Our Restoration Services',
     })
 
 def service_detail(request, slug):
@@ -112,6 +118,7 @@ def service_detail(request, slug):
         'posts': posts,
         'projects': projects,
         'breadcrumbs': [('Home', '/'), ('Services', '/services/'), (service.name, None)],
+        'page_title': service.get_meta_title(),
     })
 
 # Blog List Page
@@ -128,6 +135,7 @@ def blog_list(request):
         'services': services,
         'active_service': active_service,
         'breadcrumbs': [('Home', '/'), ('Blogs', None)],
+        'page_title': 'Our Blog Posts',
     })
 
 # Blog Detail Page
