@@ -7,6 +7,9 @@ from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
 from core.sitemaps import *
 
+# For robots.txt
+from django.views.generic.base import TemplateView
+
 sitemaps = {
     'static': StaticSiteMap,
     'services': ServiceSiteMap,
@@ -14,6 +17,7 @@ sitemaps = {
 }
 
 urlpatterns = [
+    path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),
     path('sitemaps.xml/', sitemap, {'sitemaps':sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     path('admin/', admin.site.urls),
     path('', include('core.urls')),
