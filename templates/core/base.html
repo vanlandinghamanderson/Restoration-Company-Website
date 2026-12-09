@@ -20,7 +20,10 @@
     {% if canonical_url %}<link ref="canonical" href="{{ canonical_url }}">{% endif %}
 
     <!----- Open Graph ----->
-    
+    <meta property="og:title" content="{{ meta_title|default:'StaDry Roofing and Restorations'}}" />
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
+    <meta proeprty="og:url" content="{{ canonical_url }}" />
+    <meta property="og:description" content="{{ meta_description|default:'StaDry delivers expert water, fire, and mold remediation restoration services in Eastern NC. Free estimates.'}}" />
 </head>
 <body>
     <header class="header">
