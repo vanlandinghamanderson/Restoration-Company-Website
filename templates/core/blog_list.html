@@ -1,5 +1,9 @@
 {% extends 'core/base.html' %}
 {% load static %}
+{% load jsonld_tags %}
+{% block extra_head %}
+    {% jsonld structured_data_list %}
+{% endblock %}
 {% block content %}
 <section class="page-hero">
     <div class="container page-hero_inner">

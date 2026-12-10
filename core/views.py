@@ -111,6 +111,19 @@ def service_list(request):
 
 def service_detail(request, slug):
     service = get_object_or_404(Service, slug=slug, is_active=True)
+
+    # Creates the service detail schema
+    service_data = {
+        "@type": "Service",
+        "name": service.name,
+        "description": service.description,
+        "url": request.build_absolute_uri(),
+    }
+
+    # Checks to see if there's an image
+    if service.image:
+        service_data["image"] = request.build_absolute_uri(service.image.url)
+    
     posts = Post.objects.filter(related_service=service, is_published=True)[:3]
     projects = Project.objects.filter(service=service, is_published=True)
     return render(request, 'core/service_detail.html', {
@@ -119,23 +132,54 @@ def service_detail(request, slug):
         'projects': projects,
         'breadcrumbs': [('Home', '/'), ('Services', '/services/'), (service.name, None)],
         'page_title': service.get_meta_title(),
+        'service_data': service_data,
     })
 
 # Blog List Page
 def blog_list(request):
     service_filter = request.GET.get('service')
-    posts = Post.objects.filter(is_published=True)
+    posts = Post.objects.filter(is_published=True).order_by('-created_at')
     services = Service.objects.filter(is_active=True)
     active_service = None
     if service_filter:
         posts = posts.filter(related_service__slug=service_filter)
         active_service = service_filter
+
+    # Define the Blog Lists Data
+    blog_list_data = {
+        "@type": "CollectionPage",
+        "name": "Blog Posts",
+        "description": "Collection of blog posts"
+    }
+
+    # Adds an ItemList for better search result display
+    if posts.exists():
+        articles_data = {
+            "@type": "ItemList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": i+1,
+                    "item": {
+                        "@type": "BlogPosting",
+                        "headline": post.title,
+                        "url": request.build_absolute_uri(post.get_absolute_url()),
+                        "datePublished": post.created_at.isoformat()
+                    }
+                } for i, post in enumerate(posts[:10]) #Limits for perfomance
+            ]
+        }
+        structured_data_list = [blog_list_data, articles_data]
+    else:
+        structured_data_list = [blog_list_data]
+
     return render(request, 'core/blog_list.html', {
         'posts': posts,
         'services': services,
         'active_service': active_service,
         'breadcrumbs': [('Home', '/'), ('Blogs', None)],
         'page_title': 'Our Blog Posts',
+        'structured_data_list': structured_data_list,
     })
 
 # Blog Detail Page
@@ -155,9 +199,27 @@ def blog_detail(request, slug):
         is_published=True, related_service=post.related_service
     ).exclude(pk=post.pk)[:3]
 
+    # Create detailed blog post schema
+    blog_data = {
+        "@type": "BlogPosting",
+        'headline': post.title,
+        "description": post.excerpt,
+        "author": {
+            "@type": "Person",
+            "name": post.author,
+        },
+        "datePublished": post.created_at.isoformat(),
+        "dateModified": post.updated_at.isoformat(),
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": request.build_absolute_uri(post.get_absolute_url()),
+        }
+    }
+
     return render(request, 'core/blog_detail.html', {
         'post': post,
         'related_posts': related_posts,
         'page_title': post.title,
         'breadcrumbs': [('Home', '/'), ('Blogs', '/blogs/'), (post.title, None)],
+        'structured_data_list': [blog_data]
     })

@@ -1,7 +1,10 @@
 {% extends 'core/base.html' %}
 {% load static %}
 {% load markdown_extras %}
-
+{% load jsonld_tags %}
+{% block extra_head %}
+    {% jsonld structured_data_list %}
+{% endblock %}
 {% block content %}
 <article itemscope itemtype="https://schema.org/BlogPosting">
     <section class="page-hero">

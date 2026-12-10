@@ -5,6 +5,11 @@ from django.conf import settings
 def site_globals(request):
     canonical_url = request.build_absolute_uri(request.path) if hasattr(request, 'path') else ''
     site_setting = SiteSetting.objects.prefetch_related('business_hours').first()
+
+    og_image = ""
+    if site_setting and site_setting.logo:
+        og_image = request.build_absolute_uri(site_setting.logo.url)
+        
     services = Service.objects.filter(is_active=True)
     service_areas = ServiceArea.objects.all()
     return {
@@ -13,6 +18,7 @@ def site_globals(request):
         'site_setting': site_setting,
         'google_maps_api_key': settings.GOOGLE_MAPS_API_KEY,
         'canonical_url': canonical_url,
+        'og_image': og_image,
     }
 
 def jsonld_context(request):
