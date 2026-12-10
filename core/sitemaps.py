@@ -14,7 +14,6 @@ class ServiceSiteMap(Sitemap):
     def items(self):
         return Service.objects.filter(is_active=True)
 
-
 # Display the Blog Posts
 class PostSiteMap(Sitemap):
     def items(self):
