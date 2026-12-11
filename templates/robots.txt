@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+
 Disallow: /admin/
 Disallow: /media/
+
+Sitemap: https://127.0.0.1:8000/sitemap.xml

@@ -41,6 +41,7 @@ def gallery(request):
         'active_service':active_service,
         'breadcrumbs': [('Home', '/'), ('Gallery', None)],
         'page_title': 'Our Project Gallery',
+        'meta_description': "See StaDry Restoration Projects From the Past",
     })
 
 # About Us Page
@@ -54,6 +55,7 @@ def about(request):
         'reviews': reviews,
         'breadcrumbs': [('Home', '/'), ('About', None)],
         'page_title': 'Meet Our Team',
+        'meta_description': 'Wanna Learn? Meet the Team from StaDry',
     })
                   
 
@@ -86,6 +88,7 @@ def contact(request):
         'form': form,
         'breadcrumbs': [('Home', '/'), ('Contact', None)],
         'page_title': 'Contact Us Today',
+        'meta_description': 'Feel Free to Reach Out to Us for Your Restoration Needs',
     })
 
 # Contact API
@@ -107,6 +110,7 @@ def service_list(request):
         'services': services,
         'breadcrumbs': [('Home', '/'), ('Services', None)],
         'page_title': 'Our Restoration Services',
+        'meta_description': "Explore StaDry's Restoration Services: Mold Remediation, Water Damage, Fire & Smoke Damage, and Other Kinds of Restoration.",
     })
 
 def service_detail(request, slug):
@@ -132,6 +136,7 @@ def service_detail(request, slug):
         'projects': projects,
         'breadcrumbs': [('Home', '/'), ('Services', '/services/'), (service.name, None)],
         'page_title': service.get_meta_title(),
+        'meta_description': service.get_meta_description(),
         'service_data': service_data,
     })
 
@@ -180,6 +185,7 @@ def blog_list(request):
         'breadcrumbs': [('Home', '/'), ('Blogs', None)],
         'page_title': 'Our Blog Posts',
         'structured_data_list': structured_data_list,
+        'meta_description': 'Look at our Wonderful Posts from StaDry!'
     })
 
 # Blog Detail Page
@@ -219,7 +225,8 @@ def blog_detail(request, slug):
     return render(request, 'core/blog_detail.html', {
         'post': post,
         'related_posts': related_posts,
-        'page_title': post.title,
+        'page_title': post.get_meta_title(),
+        'meta_description': post.get_meta_description(),
         'breadcrumbs': [('Home', '/'), ('Blogs', '/blogs/'), (post.title, None)],
         'structured_data_list': [blog_data]
     })

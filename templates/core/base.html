@@ -7,24 +7,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">    
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     
     <!----- Primary SEO ----->
-    {% if page_title %}<title>{% block title %}{{ page_title }} | {{ site_setting.company_name }}{% endblock %}</title>{% endif %}
-    {% if meta_description %}<meta name="description" content="{{ meta_description|default:'StaDry delivers expert water, fire, and mold remediation restoration services in Eastern NC. Free estimates.' }}">{% endif %}
-    {% if canonical_url %}<link ref="canonical" href="{{ canonical_url }}">{% endif %}
+    <title>{% block title %}{{ page_title }} | {{ site_setting.company_name }}{% endblock %}</title>
+    <meta name="description" content="{{ meta_description }}">
+    <link rel="canonical" href="{{ canonical_url }}">
 
     <!----- Open Graph ----->
-    <meta property="og:title" content="{{ meta_title|default:'StaDry Roofing and Restorations'}}" />
-    <meta proeprty="og:url" content="{{ canonical_url }}" />
-    <meta property="og:description" content="A restoration website for {{ meta_title }}.{{ meta_description|default:'StaDry delivers expert water, fire, and mold remediation restoration services in Eastern NC. Free estimates.'}}" />
+    <meta property="og:title" content="{{ page_title }}" />
+    <meta property="og:url" content="{{ canonical_url }}" />
+    <meta property="og:description" content="{{ meta_description }}" />
     {% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="{{ site_setting.company_name }}">
+
+    <!----- Twitter Open Graph ----->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page_title }}">
+    <meta name="twitter:description" content="{{ meta_description }}">
 
     <!----- Loads JSON-LD Data ----->
     {% jsonld business_data %}
@@ -205,7 +211,8 @@
         </div>
         <div class="site-footer__bottom">
             <div class="container">
-                <p>&copy 2026 {{ site_setting.company_name }}. All Rights Reserved.</p>
+                <p>&copy; {% now "Y" %} {{ site_setting.company_name }}. All Rights Reserved.</p>
+                <p><a href="/sitemap.xml">Sitemap</a></p>
             </div>
         </div>
     </footer>
