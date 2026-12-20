@@ -50,7 +50,7 @@ This powerful full-stack restoration web application is called "StaDry Restorati
    DEBUG=True
    DB_NAME=your-database-name
    DB_USER=your-username
-   DB_PASS=your-password
+   DB_PASSWORD=your-password
    DB_HOST=your-localhost
    DB_PORT=your-portnunber
    GOOGLE_API_KEY=your_api_key

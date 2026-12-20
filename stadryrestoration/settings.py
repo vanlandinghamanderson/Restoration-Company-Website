@@ -1,13 +1,11 @@
 
 from pathlib import Path
 import os
-
-from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 # Folder containing manage.py file
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-BASE_DIR = PROJECT_DIR.parent
+BASE_DIR = PROJECT_DIR
 
 # Load environment variables from .env file next to manage.py
 # Variables that are already set (Docker, AWS) take priority over the file.
@@ -17,16 +15,9 @@ load_dotenv(BASE_DIR / '.env')
 def env_list(name, default=""):
     return [item.strip() for item in os.getenv(name, default).split(",") if item.strip()]
 
-def env_required(name):
-    value = os.getenv(name)
-    if not value:
-        raise ImproperlyConfigured(f"Missing required environment variable: {name}")
-    return value
-
-
 # --- Settings read from the enviroment helpers ---
 DEBUG = os.environ.get("DEBUG", "False") == "True"
-SECRET_KEY = env_required("SECRET_KEY")
+SECRET_KEY = os.environ.get("SECRET_KEY")
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS")
 
 
@@ -157,7 +148,7 @@ STATICFILES_DIRS = [
     PROJECT_DIR / 'static',
 ]
 
-STATIC_ROOT = BASE_DIR / 'static'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATIC_URL = '/static/'
 
 # Configuring Media Files
@@ -211,6 +202,7 @@ LOGGING = {
 # This is the human-readable name of your Wagtail install
 # which welcomes users upon login to the Wagtail admin.
 WAGTAIL_SITE_NAME = "My Project"
+WAGTAILADMIN_BASE_URL = os.environ.get("WAGTAILADMIN_BASE_URL", "http://127.0.0.1:8000")
 
 # Replace the search backend
 # WAGTAILSEARCH_BACKENDS = {

@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- TODO: Install Bootstrap, Google Fonts, Favicon Icons, Google Maps -->
+      {# Global CSS #}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <title>HomePage</title>
+</head>
+<body>
+    <!-- TODO: Create the Navigation Bar Again -->
+    <header class="header">
+        <h1>Logo</h1>
+    </header>
+
+    <main class="main-content">
+        {% block content %} {% endblock %}
+    </main>
+
+    <!-- TODO: Create a Footer Again -->
+</body>
+</html>
