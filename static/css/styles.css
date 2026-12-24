@@ -426,26 +426,30 @@ section { padding-top: 5rem; padding-bottom: 5rem; }
 /* ---------- Hero Section ---------- */
 .hero {
     position: relative;
+    height: 85vh;
+    min-height: 450px;
     display: flex;
     flex-direction: column;
-    min-height: calc(100dvh - 80px);
 }
-.hero__carousel { position: absolute; inset: 0; z-index: 0; }
+.hero__carousel { 
+    position: absolute;
+    inset: 0;
+}
 .hero__carousel-slide {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
     transition: opacity 1.2s ease-in-out;
 }
 .hero__carousel-slide.active { opacity: 1; }
-.hero__media-slide {
+
+/* Show the first slide until Vue has loaded */
+.hero__carousel:not([data-v-app]) .hero__carousel-slide:first-child {
+    opacity: 1;
+}
+.hero__carousel-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
 }
 .hero__overlay {
     position: absolute;
@@ -552,7 +556,7 @@ section { padding-top: 5rem; padding-bottom: 5rem; }
     margin-left: auto;
     margin-right: auto;
 }
-.section__header-label {
+.section__header span {
     display: flex;
     justify-content: center;
     color: var(--color-accent);
@@ -562,13 +566,13 @@ section { padding-top: 5rem; padding-bottom: 5rem; }
     letter-spacing: .1em;
     margin-bottom: .5rem;
 }
-.section__header-title { text-align: center; }
-.section__header-subtitle { text-align: center; color: var(--color-muted); font-size: 1.05rem; }
+.section__header h2 { text-align: center; }
+.section__header p { text-align: center; color: var(--color-muted); font-size: 1.05rem; }
 
 @media (max-width: 640px) {
     .section__header { margin-bottom: 1rem; }
-    .section__header-label { margin-bottom: 0; }
-    .section__header-subtitle { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+    .section__header h2 { margin-bottom: 0; }
+    .section__header p { margin-top: 0.5rem; margin-bottom: 0.5rem; }
 }
 
 /* ---------- Services Section ---------- */
@@ -645,7 +649,7 @@ section { padding-top: 5rem; padding-bottom: 5rem; }
 }
 
 /* ---------- Reason Section ---------- */
-.reason { background-color: var(--color-surface); }
+.reason-section { background-color: var(--color-surface); }
 .reason__grid {
     display: grid;
     gap: 4rem;

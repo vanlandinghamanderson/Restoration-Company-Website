@@ -1,5 +1,81 @@
 {% extends "base.html" %}
-{% load highlight_tags %}
+{% load highlight_tags wagtailcore_tags wagtailimages_tags static %}
 {% block content %}
-    <h1>{{ page.hero_title|highlight }}</h1>
+<section class="hero">
+    <!-- Background Carousel -->
+    <div id="hero-carousel-app" class="hero__carousel">
+        {% for item in page.carousel_images.all %}
+            {% image item.carousel_image fill-1920x1080 as slide_img %}
+            <figure class="hero__carousel-slide" :class="{ active: current === {{ forloop.counter0 }} }">
+                <img src="{{ slide_img.url }}" class="hero__carousel-img" alt="{{ slide_img.alt }}" width="1920" height="1080">
+            </figure>
+            {% empty %}
+            <p class="empty-state">No images available in the carousel.</p>
+        {% endfor %}
+        </div>
+    </div>
+    <div class="hero__overlay"></div>
+
+    <div class="container hero__content">
+        <h1>{{ page.hero_title|highlight }}</h1>
+    </div>
+</section>
+
+<section class="services-section">
+    <div class="container">
+        <div class="section__header">
+            <span>What We Offer...</span>
+            <h2>Our Restoration Services</h2>
+            {% if page.services_intro %}<p>{{ page.services_intro|richtext }}</p>{% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="reason-section">
+    <div class="container">
+        <div class="section__header">
+            <span>Why StaDry Roofing and Restoration</span>
+            <h2>Eastern North Carolina's Trusted Restoration Team Since 2009</h2>
+            {% if page.reasons_intro %}<p>{{ page.reasons_intro|richtext }}</p>{% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="review-section">
+    <div class="container">
+        <div class="section__header">
+            <span>What Did Our Customer Say?</span>
+            <h2>Trusted By Homeowners in North Carolina</h2>
+        </div>
+        
+    </div>
+</section>
+
+<section class="step-process-section">
+    <div class="container">
+        <div class="section__header">
+            <span>How It Works</span>
+            <h2>Simple 3 - Step Recovery Process</h2>
+        </div>
+    </div>
+</section>
+
+<section class="projects-section">
+    <div class="container">
+        <div class="section__header">
+            <span>Our Work</span>
+            <h2>Our Completed Projects</h2>
+            {% if page.projects_intro %}<p>{{ page.projects_intro|richtext }}</p>{% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="blog-section">
+    <div class="container">
+        <div class="section__header">
+            <span>Resources</span>
+            <h2>Restoration Tips & Guides</h2>
+        </div>
+    </div>
+</section>
 {% endblock %}
